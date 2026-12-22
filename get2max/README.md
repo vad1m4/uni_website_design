@@ -31,6 +31,34 @@ Node 22.13 or newer is recommended for the current lint tooling. The application
 - Dashboard course progress, next lessons, goals, quick actions, and recommendations based on active categories.
 - Persistent light/dark theme, mobile navigation, keyboard skip link, visible focus, semantic forms, reduced motion, storage feedback, and error/404 pages.
 
+## Technical SEO and validation
+
+Next.js generates both root files at build time. The default origin is
+https://uni-website-design.vercel.app. Set `SITE_URL` before building if the
+production domain changes. The following checks used the local production build.
+
+- **Discovery:** [sitemap.xml](http://localhost:3000/sitemap.xml) lists the home page,
+  three indexes, seven categories, fifteen resources, and five courses. The
+  [generator](./src/app/sitemap.ts) follows the content catalog, excluding filter
+  variants and personal routes. [Sitemap.ai](https://www.sitemap.ai/tools/sitemap-validator)
+  accepted the pasted XML: 31 unique URLs, no errors. Its optional last-modified
+  suggestion was omitted because the catalog has no reliable edit dates.
+  All 31 paths returned HTTP 200 without redirects locally.
+- **Access:** [robots.txt](http://localhost:3000/robots.txt) points to the sitemap.
+  The [wildcard rules](./src/app/robots.ts) allow public pages and rendering assets
+  while excluding the dashboard and goals, which depend on browser-local state.
+  Using robots-parser, Googlebot, Bingbot, OAI-SearchBot and GPTBot each passed
+  31 allow checks and four disallow checks (dashboard, goals, goal creation
+  and goal detail). These are instructions for cooperating crawlers, not access
+  control or a guarantee that a URL cannot appear in search results.
+- **Interpretation:** [JSON-LD](./src/components/json-ld.tsx) identifies the site,
+  courses and resource formats using the same titles, descriptions and media
+  as the pages. The [Schema.org Validator](https://validator.schema.org/) parsed
+  all 21 generated scripts together: one WebSite, five Courses, eleven Articles,
+  three AudioObjects and one VideoObject, with zero errors and zero warnings.
+  This helps search engines and AI systems distinguish content types and identify
+  source URLs. It does not guarantee indexing, rich results, ranking or AI citations.
+
 ## Demo data and persistence
 
 This is a **single-user browser demo**. Three sample goals appear on a first visit; courses begin unenrolled. Data is saved under `get2max-demo-v1` in localStorage, with theme preference in `get2max-theme`. Refreshes preserve changes; open tabs receive storage updates.

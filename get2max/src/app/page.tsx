@@ -1,3 +1,5 @@
+import { JsonLd } from "@/components/json-ld";
+import { absoluteUrl } from "@/lib/seo";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -16,6 +18,16 @@ import { CategoryCard, ResourceCard, SectionHeading } from "@/components/ui";
 export default function Home() {
   return (
     <>
+      <JsonLd
+        data={{
+          "@type": "WebSite",
+          name: "get2max",
+          url: absoluteUrl("/"),
+          description:
+            "Explore self-improvement resources, take courses, and track personal goals.",
+          inLanguage: "en",
+        }}
+      />
       <section className="hero container">
         <div className="hero-copy">
           <p className="eyebrow hero-eyebrow">
